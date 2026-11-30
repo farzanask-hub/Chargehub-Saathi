@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071c35">
+  <meta name="description" content="ChargeHub Saathi — a voice-first EV charging companion for India.">
+  <title>ChargeHub Saathi | Smarter EV journeys</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ChargeHub Saathi home">
+      <span class="brand-mark">⚡</span><span>ChargeHub <b>Saathi</b></span>
+    </a>
+    <div class="header-status"><span class="live-dot"></span> EV JOURNEY ASSISTANT</div>
+    <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">◐</button>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR JOURNEY, CHARGED WITH CONFIDENCE</p>
+        <h1>Every mile.<br><span>More certain.</span></h1>
+        <p class="hero-description">Find a compatible charger, compare your options, and keep a backup ready — all in one conversation.</p>
+        <div class="hero-tags"><span>🇮🇳 Made for Indian EV journeys</span><span>● Demo mode · Sample data</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="bolt">⚡</div><div class="art-chip chip-top">25% <small>BATTERY</small></div>
+        <div class="art-chip chip-bottom"><span class="live-dot"></span> ROUTE READY</div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <aside class="assistant-card panel">
+        <div class="panel-heading">
+          <div><p class="section-kicker">YOUR SAATHI</p><h2>Let's find your charge</h2></div>
+          <span class="assistant-avatar">✦</span>
+        </div>
+        <div class="conversation" id="conversation" aria-live="polite">
+          <div class="chat-row bot"><span class="chat-avatar">⚡</span><div class="bubble">Welcome to ChargeHub Saathi! Where would you like to go today?</div></div>
+          <div class="suggestions">
+            <button class="suggestion" data-query="I have 25% battery. Find a compatible and affordable charger near Vijayawada with a backup.">Find a charger</button>
+            <button class="suggestion" data-query="Compare prices">Compare prices</button>
+            <button class="suggestion" data-query="Show backup">Show backup</button>
+          </div>
+        </div>
+        <div class="voice-area">
+          <div class="voice-status" id="voiceStatus">Tap the mic or type your request</div>
+          <button class="mic-button" id="micButton" aria-label="Start voice search"><span class="mic-symbol">🎙</span><span class="mic-ring"></span></button>
+          <p class="mic-caption">TAP TO SPEAK <span>·</span> EN / HI / TE</p>
+        </div>
+        <form class="message-form" id="messageForm">
+          <input id="messageInput" type="text" placeholder="Try: Find a fast charger…" autocomplete="off" aria-label="Type your request">
+          <button type="submit" aria-label="Send message">➤</button>
+        </form>
+        <p class="privacy-note">Your demo runs without secret API keys. Voice recognition depends on browser support.</p>
+      </aside>
+
+      <section class="results-column">
+        <div class="journey-panel panel">
+          <div class="journey-top"><div><p class="section-kicker">JOURNEY SNAPSHOT</p><h2>Charging overview</h2></div><span class="demo-pill">DEMO DATA</span></div>
+          <div class="journey-stats">
+            <div class="stat"><span class="stat-icon">🔋</span><div><strong id="batteryValue">25%</strong><small>Battery level</small></div></div>
+            <div class="stat"><span class="stat-icon">📍</span><div><strong id="locationValue">Vijayawada</strong><small>Demo location</small></div></div>
+            <div class="stat"><span class="stat-icon">🔌</span><div><strong id="compatibleCount">3 stations</strong><small>Demo matches</small></div></div>
+          </div>
+          <div class="route-strip"><span class="route-pin">●</span><span>Current location</span><span class="route-dash"></span><span class="route-pin destination">◆</span><span id="destinationLabel">Destination not set</span></div>
+        </div>
+
+        <div class="station-heading">
+          <div><p class="section-kicker">CHARGING NETWORK</p><h2>Recommended stations <span id="stationCount" class="count-badge">3</span></h2></div>
+          <button class="text-button" id="compareButton">Compare options ↗</button>
+        </div>
+        <div class="station-list" id="stationList"></div>
+
+        <div class="map-panel panel">
+          <div class="map-title"><div><p class="section-kicker">ROUTE PREVIEW</p><h2>Your charging route</h2></div><span class="map-label">Illustrative map</span></div>
+          <div class="map-visual">
+            <div class="map-grid"></div><svg class="route-svg" viewBox="0 0 600 180" preserveAspectRatio="none" aria-label="Illustrative route line"><path d="M20 145 C100 125,100 35,205 75 S330 160,390 88 S500 35,580 55" fill="none" stroke="#31d6b3" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8"/></svg>
+            <span class="map-marker marker-start">A</span><span class="map-marker marker-charge">⚡</span><span class="map-marker marker-end">B</span>
+            <div class="map-legend"><span><i class="legend-dot start"></i>Start</span><span><i class="legend-dot charger"></i>Charger</span><span><i class="legend-dot end"></i>Destination</span></div>
+          </div>
+          <p class="map-disclaimer">Illustration only. Live GPS, route distance, and navigation are not connected in this prototype.</p>
+          <button class="secondary-button" id="navigateButton">Open map search ↗</button>
+        </div>
+      </section>
+    </section>
+    <footer><span>ChargeHub Saathi <b>·</b> One app. One conversation. Smarter EV charging.</span><span class="footer-note">Student prototype · Availability is simulated</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
